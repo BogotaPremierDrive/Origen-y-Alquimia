@@ -20,6 +20,7 @@
     setupSoundToggle();
     renderCatalog();
     setupCatalogFilters();
+    setupCatalogCarousel();
     setupFloatingBag();
     setupLeadsModal();
     window.OYA.Wheel.init();
@@ -215,17 +216,109 @@
     });
   }
 
-  /* 6. Catálogo Express Vertical */
+  /* 6. Catálogo Express Deslizable Sin Marco (4:5) */
+  let updateCatalogScrollUI = function () {};
+
   function setupCatalogFilters() {
     const buttons = document.querySelectorAll(".filter-btn");
+    const grid = document.getElementById("express-catalog-grid");
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         buttons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.filter = btn.dataset.filter;
         renderCatalog();
+        if (grid) {
+          grid.scrollTo({ left: 0, behavior: "smooth" });
+        }
       });
     });
+  }
+
+  function setupCatalogCarousel() {
+    const grid = document.getElementById("express-catalog-grid");
+    const prevBtn = document.getElementById("catalog-prev");
+    const nextBtn = document.getElementById("catalog-next");
+    const scrollBar = document.getElementById("catalog-scroll-bar");
+    if (!grid) return;
+
+    updateCatalogScrollUI = () => {
+      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+      const current = grid.scrollLeft;
+
+      if (prevBtn) prevBtn.disabled = current <= 2;
+      if (nextBtn) nextBtn.disabled = maxScroll <= 2 || current >= maxScroll - 2;
+
+      if (scrollBar) {
+        if (maxScroll <= 2) {
+          scrollBar.style.width = "100%";
+          scrollBar.style.transform = "translateX(0)";
+        } else {
+          const trackWidth = scrollBar.parentElement ? scrollBar.parentElement.clientWidth : 240;
+          const visibleRatio = Math.max(0.2, Math.min(1, grid.clientWidth / grid.scrollWidth));
+          const thumbWidth = Math.round(trackWidth * visibleRatio);
+          const progress = current / maxScroll;
+          const maxOffset = Math.max(0, trackWidth - thumbWidth);
+          scrollBar.style.width = `${thumbWidth}px`;
+          scrollBar.style.transform = `translateX(${(progress * maxOffset).toFixed(1)}px)`;
+        }
+      }
+    };
+
+    const scrollByCard = (dir) => {
+      const card = grid.querySelector(".express-card");
+      const styles = window.getComputedStyle(grid);
+      const gap = parseFloat(styles.columnGap || styles.gap || "20") || 20;
+      const step = card ? card.getBoundingClientRect().width + gap : 300;
+      grid.scrollBy({ left: dir * step, behavior: "smooth" });
+    };
+
+    if (prevBtn) prevBtn.addEventListener("click", () => scrollByCard(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => scrollByCard(1));
+
+    grid.addEventListener("scroll", updateCatalogScrollUI, { passive: true });
+    window.addEventListener("resize", updateCatalogScrollUI, { passive: true });
+
+    // Drag-to-scroll fluido con mouse en escritorio
+    let isPointerDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let movedDistance = 0;
+
+    grid.addEventListener("mousedown", (e) => {
+      if (e.button !== 0 || e.target.closest("button, a")) return;
+      isPointerDown = true;
+      movedDistance = 0;
+      startX = e.pageX;
+      startScrollLeft = grid.scrollLeft;
+      grid.classList.add("is-dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isPointerDown) return;
+      const dx = e.pageX - startX;
+      movedDistance = Math.max(movedDistance, Math.abs(dx));
+      grid.scrollLeft = startScrollLeft - dx;
+    });
+
+    const stopDragging = () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      grid.classList.remove("is-dragging");
+    };
+
+    window.addEventListener("mouseup", stopDragging);
+    grid.addEventListener("mouseleave", stopDragging);
+
+    grid.addEventListener("click", (e) => {
+      if (movedDistance > 6) {
+        e.preventDefault();
+        e.stopPropagation();
+        movedDistance = 0;
+      }
+    }, true);
+
+    updateCatalogScrollUI();
   }
 
   function renderCatalog() {
@@ -236,11 +329,12 @@
       return state.filter === "todos" || item.category === state.filter;
     });
 
-    grid.innerHTML = items.map((item) => {
+    grid.innerHTML = items.map((item, idx) => {
       const first = item.variants[0];
       const hasMulti = item.variants.length > 1;
+      const delay = Math.min(idx * 45, 270);
       return `
-        <article class="express-card" data-product-id="${item.id}" data-selected-idx="0">
+        <article class="express-card" data-product-id="${item.id}" data-selected-idx="0" style="animation-delay: ${delay}ms">
           <div class="express-img-wrap">
             <img src="${item.image}" alt="${item.name}" loading="lazy" />
             <span class="express-cat-badge">${item.catLabel}</span>
@@ -250,8 +344,8 @@
             <p class="express-spark">${item.spark}</p>
             ${hasMulti ? `
               <div class="variant-pills">
-                ${item.variants.map((v, idx) => `
-                  <button type="button" class="variant-pill ${idx === 0 ? "active" : ""}" data-variant-idx="${idx}">
+                ${item.variants.map((v, vIdx) => `
+                  <button type="button" class="variant-pill ${vIdx === 0 ? "active" : ""}" data-variant-idx="${vIdx}">
                     ${v.label}
                   </button>
                 `).join("")}
@@ -310,6 +404,8 @@
         setTimeout(() => { btn.textContent = "+"; }, 700);
       });
     });
+
+    requestAnimationFrame(() => updateCatalogScrollUI());
   }
 
   function openWhatsAppSingleOrder(product, variant) {

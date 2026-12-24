@@ -252,7 +252,7 @@
     </section>
 
     <!-- ================================================================
-         SECCIÓN 4: CATÁLOGO EXPRESS (FORMATO VERTICAL + PEDIDO RÁPIDO)
+         SECCIÓN 4: CATÁLOGO EXPRESS (DESLIZABLE SIN MARCO · FORMATO 4:5)
          ================================================================ -->
     <section id="catalogo" class="section-pad catalog-section">
       <div class="container">
@@ -260,19 +260,35 @@
           <div>
             <span class="eyebrow">⚡ Catálogo Express</span>
             <h2 class="section-title">Elige, toca y pide en segundos</h2>
-            <p class="section-lead">Última lista de precios · Cafés de origen, cacao puro, métodos y cajas pintadas a mano.</p>
+            <p class="section-lead">Última lista de precios · Cafés de origen, cacao puro, termos, métodos y cajas pintadas a mano.</p>
           </div>
 
-          <div class="filter-row" role="tablist" aria-label="Filtrar catálogo">
-            <button type="button" class="filter-btn active" data-filter="todos">✨ Todo</button>
-            <button type="button" class="filter-btn" data-filter="cafes">☕ Cafés</button>
-            <button type="button" class="filter-btn" data-filter="cacao">🍫 Cacao 0% Azúcar</button>
-            <button type="button" class="filter-btn" data-filter="metodos">🫖 Métodos</button>
-            <button type="button" class="filter-btn" data-filter="cajas">🎨 Cajas & Combos</button>
+          <div class="catalog-controls-bar">
+            <div class="filter-row" role="tablist" aria-label="Filtrar catálogo">
+              <button type="button" class="filter-btn active" data-filter="todos">✨ Todo</button>
+              <button type="button" class="filter-btn" data-filter="cafes">☕ Cafés</button>
+              <button type="button" class="filter-btn" data-filter="cacao">🍫 Cacao 0% Azúcar</button>
+              <button type="button" class="filter-btn" data-filter="termos">🥤 Termos</button>
+              <button type="button" class="filter-btn" data-filter="metodos">🫖 Métodos</button>
+              <button type="button" class="filter-btn" data-filter="cajas">🎨 Cajas & Combos</button>
+            </div>
+
+            <div class="catalog-nav-arrows" aria-label="Controles del carrusel">
+              <button type="button" id="catalog-prev" class="catalog-arrow-btn" aria-label="Anterior">←</button>
+              <button type="button" id="catalog-next" class="catalog-arrow-btn" aria-label="Siguiente">→</button>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div id="express-catalog-grid" class="catalog-grid"></div>
+      <div class="catalog-carousel-wrap">
+        <div id="express-catalog-grid" class="catalog-grid" role="region" aria-label="Catálogo deslizable de productos"></div>
+      </div>
+
+      <div class="container catalog-progress-container">
+        <div class="catalog-scroll-track" aria-hidden="true">
+          <div id="catalog-scroll-bar" class="catalog-scroll-bar"></div>
+        </div>
       </div>
     </section>
   </main>

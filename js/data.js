@@ -235,6 +235,71 @@
       ]
     },
     {
+      id: "termo-correa",
+      name: "Termo Viajero con Correa",
+      category: "termos",
+      catLabel: "Termo · Con Correa",
+      spark: "Acero térmico acabado mate con correa de mano y tapa hermética.",
+      image: "termos/ahora_estos_termos_2d5e3011_2K.jpg",
+      variants: [
+        { label: "Crema", price: 45000 },
+        { label: "Azul Gris", price: 45000 },
+        { label: "Malva", price: 45000 },
+        { label: "Verde Bosque", price: 45000 },
+        { label: "Negro Mate", price: 45000 }
+      ]
+    },
+    {
+      id: "termo-manija",
+      name: "Termo Térmico con Manija",
+      category: "termos",
+      catLabel: "Termo · Con Manija",
+      spark: "Diseño ergonómico bicolor con asa lateral y boquilla segura.",
+      image: "termos/ahora_con_esta_foto_a9d3eaa3_2K.jpg",
+      variants: [
+        { label: "Caramelo & Crema", price: 40000 },
+        { label: "Negro & Crema", price: 40000 },
+        { label: "Rosa & Menta", price: 40000 }
+      ]
+    },
+    {
+      id: "termo-pequeno",
+      name: "Termo Térmico Pequeño",
+      category: "termos",
+      catLabel: "Termo · Compacto",
+      spark: "Formato ligero doble pared para llevar tu café siempre caliente.",
+      image: "termos/y_estos_7acd9f12_2K.jpg",
+      variants: [
+        { label: "Crema", price: 30000 },
+        { label: "Blanco", price: 30000 },
+        { label: "Lila", price: 30000 },
+        { label: "Verde Oliva", price: 30000 },
+        { label: "Azul Noche", price: 30000 }
+      ]
+    },
+    {
+      id: "termo-grande-negro",
+      name: "Termo Grande Negro",
+      category: "termos",
+      catLabel: "Termo · Gran Capacidad",
+      spark: "Acero térmico negro mate de alta capacidad con asa superior.",
+      image: "termos/Productos_en_plano_general_108852e0_2K.jpg",
+      variants: [
+        { label: "Negro Mate Con Asa", price: 50000 }
+      ]
+    },
+    {
+      id: "pocillos-navidenos-x4",
+      name: "Set Pocillos Navideños x4",
+      category: "termos",
+      catLabel: "Pocillos · Base Inox",
+      spark: "4 pocillos apilables en cerámica + torre de acero inoxidable.",
+      image: "termos/pocillos-navidenos-x4.jpg",
+      variants: [
+        { label: "Set x4 + Base", price: 75000 }
+      ]
+    },
+    {
       id: "caja-tiempo-feliz",
       name: "Caja Pintada 'Tiempo Feliz'",
       category: "cajas",
